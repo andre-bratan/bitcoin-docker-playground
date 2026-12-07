@@ -1,0 +1,14 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 6109639f00..017fab1d5b 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -62,6 +62,9 @@ if(CLIENT_VERSION_RC GREATER 0)
+   string(APPEND CLIENT_VERSION_STRING "rc${CLIENT_VERSION_RC}")
+ endif()
+ 
++# Add a custom build marker to the client version string
++string(APPEND CLIENT_VERSION_STRING "-custom")
++
+ set(COPYRIGHT_HOLDERS "The %s developers")
+ set(COPYRIGHT_HOLDERS_FINAL "The ${CLIENT_NAME} developers")
+ set(CLIENT_BUGREPORT "https://github.com/bitcoin/bitcoin/issues")
