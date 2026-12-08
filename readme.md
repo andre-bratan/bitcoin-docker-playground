@@ -9,7 +9,7 @@
 
 This repo aims to help you:
 - investigate Bitcoin blockchain "mechanics", code and its compilation process;
-- build your own Docker image with [Bitcoin Core](github.com/bitcoin/bitcoin) on board;
+- build your own Docker image with [Bitcoin Core](https://github.com/bitcoin/bitcoin) on board;
 - have fun with custom-made nodes and Testnet.
 
 Inspired by:
