@@ -69,12 +69,19 @@ WORKDIR "${TARGET}"
 COPY patches/ /tmp/patches/
 
 RUN set -e; \
-    if [ -d /tmp/patches ] && ls /tmp/patches/*.patch >/dev/null 2>&1; then \
+    if [ -d /tmp/patches ] && ls /tmp/patches/[0-9][0-9]*.patch >/dev/null 2>&1; then \
         echo "== Checking patches =="; \
-        git apply --check /tmp/patches/*.patch; \
+        for f in /tmp/patches/[0-9][0-9]*.patch; do \
+            [ -f "$f" ] || continue; \
+            echo "Checking: $(basename "$f")"; \
+            git apply --check "$f"; \
+        done; \
         echo "== Applying patches =="; \
-        git apply /tmp/patches/*.patch; \
-        git --no-pager diff; \
+        for f in /tmp/patches/[0-9][0-9]*.patch; do \
+            [ -f "$f" ] || continue; \
+            echo "Applying: $(basename "$f")"; \
+            git apply "$f"; \
+        done; \
     else \
         echo "== No patches to apply =="; \
     fi
