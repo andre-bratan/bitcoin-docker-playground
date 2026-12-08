@@ -10,11 +10,16 @@ $bitcoinDockerImage='bitcoin-custom'
 ```
 ___
 
-Check any missing runtime dependencies:
+Check missing runtime dependencies:
 ```powershell
+docker run --rm --entrypoint ldd $bitcoinDockerImage /usr/local/bin/bitcoin
 docker run --rm --entrypoint ldd $bitcoinDockerImage /usr/local/bin/bitcoind
+docker run --rm --entrypoint ldd $bitcoinDockerImage /usr/local/bin/bitcoin-cli
+docker run --rm --entrypoint ldd $bitcoinDockerImage /usr/local/bin/bitcoin-tx
+docker run --rm --entrypoint ldd $bitcoinDockerImage /usr/local/bin/bitcoin-util
+docker run --rm --entrypoint ldd $bitcoinDockerImage /usr/local/bin/bitcoin-wallet
 ```
-Expected output: no dependencies marked as missing
+Expected output: no dependencies marked as "not found" for any of these commands
 ___
 
 Check users and groups (default 101:101):  
@@ -143,7 +148,7 @@ You should see the internal command prompt on behalf of "bitcoin" user
 ```powershell
 docker run --rm --name bitcoin --user 0:0 -e UID=1000 -e GID=1000 $bitcoinDockerImage -connect=0
 ```
-after that you may connect to its terminal by running:
+after that you may connect to it from other terminal window:
 ```powershell
 docker exec -it bitcoin bash
 ```
