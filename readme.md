@@ -4,7 +4,7 @@
 > This is **unofficial** Bitcoin Core image, not endorsed or associated with the Bitcoin Core project, provided "as is" with absolutely no warranties. You should audit the code before using it.
 >
 > When using Bitcoin Core software for non-testing purposes you should **always** ensure that you have either:
-> 1) built it from [source](github.com/bitcoin/bitcoin) yourself, OR
+> 1) built it from [source](https://github.com/bitcoin/bitcoin) yourself, OR
 > 2) verfied your binary download (see [this page](https://bitcoincore.org/en/download/) for more information on how to do this).
 
 This repo aims to help you:
