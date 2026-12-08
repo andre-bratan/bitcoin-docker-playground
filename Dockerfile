@@ -15,8 +15,8 @@
 ARG USE_PATCHES=true
 
 ARG GIT_REPO="https://github.com/bitcoin/bitcoin.git"
-ARG VERSION="31.1"
-ARG COMMIT="9be056a8a72b624dae9623b2f7bded92c2a21c91"
+ARG VERSION="32.1"
+ARG COMMIT="f0de87f040621468b956f01f526a43a010310501"
 
 # ------------
 
@@ -208,6 +208,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
        gosu \
        libboost-filesystem1.88.0 \
        libboost-thread1.88.0 \
+       libcapnp-1.1.0 \
        libevent-2.1-7 \
        libevent-extra-2.1-7t64 \
        libevent-pthreads-2.1-7t64 \

@@ -4,8 +4,8 @@
 
 # Configuration
 $GIT_REPO = "https://github.com/bitcoin/bitcoin.git"
-$VERSION = "31.1" # Note: no "v" prefix. This version must match a tag in the source Git repo
 $IMAGE_REGISTRY = "homelab:5000/" # your Docker registry server and namespace (example: "https://registry.home-office.com/blockchains/", note the trailing slash)
+$VERSION = "32.1" # Note: no "v" prefix. This version must match a tag in the source Git repo
 $IMAGE_NAME = "bitcoin"
 
 # WARNING: the following value must be exactly "true" or "false" (it is a string, don't confuse it with PowerShell's "$true" and "$false" booleans)

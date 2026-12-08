@@ -42,9 +42,9 @@ How to build:
 - Run the script
 - Let Docker build finish its magic:
   - Supposing you use `$IMAGE_REGISTRY=""` (empty value), `$IMAGE_NAME=bitcoin-custom` and `$PATCH=true` you'll get the resulting Docker image tagged as:
-    - `bitcoin-custom:31.1-source` (if there were no *patch* files in `patches` directory) **OR**
-    - `bitcoin-custom:31.1-source-patched` (if patches to the source code were applied)
-  - Supposing you use `$IMAGE_REGISTRY=""` (empty value), `$IMAGE_NAME=bitcoin-custom` and `$PATCH=false` you'll get the resulting Docker image tagged as `bitcoin-custom:31.1-signed` containing **official pre-built signed executables of Bitcoin Core software** (i.e. there will be absolutely no changes to original Bitcoin Core software's code made)
+    - `bitcoin-custom:32.1-source` (if there were no *patch* files in `patches` directory) **OR**
+    - `bitcoin-custom:32.1-source-patched` (if patches to the source code were applied)
+  - Supposing you use `$IMAGE_REGISTRY=""` (empty value), `$IMAGE_NAME=bitcoin-custom` and `$PATCH=false` you'll get the resulting Docker image tagged as `bitcoin-custom:32.1-signed` containing **official pre-built signed executables of Bitcoin Core software** (i.e. there will be absolutely no changes to original Bitcoin Core software's code made)
 
 How to use:
 - Default executable inside the Docker image is `bitcoind`
@@ -54,13 +54,13 @@ How to use:
 Example one-liners:
 ```powershell
 # Get Bitcoin Core doemon's (default executable) version
-docker run --rm bitcoin-custom:31.1-signed -version
+docker run --rm bitcoin-custom:32.1-signed -version
 
 # Run non-default executable
-docker run --rm bitcoin-custom:31.1-signed bitcoin-tx -version
+docker run --rm bitcoin-custom:32.1-signed bitcoin-tx -version
 
 # Open terminal session
-docker run --rm -it bitcoin-custom:31.1-signed /bin/bash
+docker run --rm -it bitcoin-custom:32.1-signed /bin/bash
 ## then
 ## bitcoin-cli -version
 ## bitcoin-wallet -version
@@ -68,25 +68,26 @@ docker run --rm -it bitcoin-custom:31.1-signed /bin/bash
 ## etc.
 
 # Start a node (no datadir, thus no persistence)
-docker run --rm bitcoin-custom:31.1-signed
+docker run --rm bitcoin-custom:32.1-signed
 
 # Start a node with datadir persisted as a Docker volume (the container starts as "root", makes NO changes to permissions of the data dir, the node will start as UID/GID 101)
-docker run --rm --user=0 -v vol_bitcoin_data:/home/bitcoin/.bitcoin bitcoin-custom:31.1-signed
+docker run --rm --user=0 -v vol_bitcoin_data:/home/bitcoin/.bitcoin bitcoin-custom:32.1-signed
 
 # Start a node with datadir persisted as a Docker volume (the container starts as "root", fixes permissions of the data dir if needed, the node will start as UID/GID 101)
-docker run --rm --user=0 -e BITCOIN_DATA=/home/bitcoin/.bitcoin -v vol_bitcoin_data:/home/bitcoin/.bitcoin bitcoin-custom:31.1-signed
+docker run --rm --user=0 -e BITCOIN_DATA=/home/bitcoin/.bitcoin -v vol_bitcoin_data:/home/bitcoin/.bitcoin bitcoin-custom:32.1-signed
 
 # Start a node with datadir persisted as a Docker volume (the container starts as "root", fixes permissions of the data dir if needed, the node will start as UID/GID 1000:100)
 docker volume create vol_bitcoin_data
-docker run --rm --user=0 -e BITCOIN_DATA=/home/bitcoin/.bitcoin -e UID=1000 -e GID=100 -v vol_bitcoin_data:/home/bitcoin/.bitcoin bitcoin-custom:31.1-signed
+docker run --rm --user=0 -e BITCOIN_DATA=/home/bitcoin/.bitcoin -e UID=1000 -e GID=100 -v vol_bitcoin_data:/home/bitcoin/.bitcoin bitcoin-custom:32.1-signed
 
 # Start a node with datadir persisted as a Docker volume (the container runs entirely as UID/GID 1000:100, NO operations of behalf of "root" will be made)
 docker volume create vol_bitcoin_data
-docker run --rm --user=1000:100 -e BITCOIN_DATA=/home/bitcoin/.bitcoin -v vol_bitcoin_data:/home/bitcoin/.bitcoin bitcoin-custom:31.1-signed
+docker run --rm --user=1000:100 -e BITCOIN_DATA=/home/bitcoin/.bitcoin -v vol_bitcoin_data:/home/bitcoin/.bitcoin bitcoin-custom:32.1-signed
 ```
 
 Tested on Bitcoin Core sources:
 - `v31.1` (Commit hash: `9be056a8a72b624dae9623b2f7bded92c2a21c91` [link](https://github.com/bitcoin/bitcoin/tree/v31.1)) - 2026.08.12
+- `v32.1` (Commit hash: `f0de87f040621468b956f01f526a43a010310501` [link](https://github.com/bitcoin/bitcoin/tree/v32.1)) - 2026.12.08
 
 Kudos to:
 - <https://github.com/bitcoin/bitcoin> - *Satoshi Nakamoto*, whole *Bitcoin Core team and community* - for the blockchain masterpiece

@@ -61,7 +61,7 @@ docker run --rm $bitcoinDockerImage -version
 ```
 Expected output (first two lines must be):
 ```
-Bitcoin Core daemon version v31.1.0-custom bitcoind
+Bitcoin Core daemon version v32.1.0 (custom) bitcoind
 Copyright (C) 2009-2026 The Bitcoin Core developers
 ```
 ___
@@ -73,7 +73,7 @@ docker run --rm $bitcoinDockerImage bitcoin tx -version
 ```
 Expected output (first two lines must be):
 ```
-Bitcoin Core bitcoin-tx utility version v31.1.0-custom
+Bitcoin Core bitcoin-tx utility version v32.1.0 (custom)
 Copyright (C) 2009-2026 The Bitcoin Core developers
 ```
 2.
@@ -82,7 +82,7 @@ docker run --rm $bitcoinDockerImage bitcoin-cli -version
 ```
 Expected output (first two lines must be):
 ```
-Bitcoin Core RPC client version v31.1.0-custom
+Bitcoin Core RPC client version v32.1.0 (custom)
 Copyright (C) 2009-2026 The Bitcoin Core developers
 ```
 ___
